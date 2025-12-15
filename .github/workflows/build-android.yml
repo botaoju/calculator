@@ -31,7 +31,7 @@ jobs:
         cache: 'pip'
     
     - name: Cache pip dependencies
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: ~/.cache/pip
         key: ${{ runner.os }}-pip-${{ hashFiles('requirements*.txt') }}
@@ -57,7 +57,7 @@ jobs:
           gstreamer1.0-plugins-ugly libgstreamer-plugins-base1.0-dev
         
     - name: Cache Android SDK
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: ~/.buildozer/android/platform
         key: ${{ runner.os }}-android-sdk-ndk-${{ hashFiles('buildozer.spec') }}
@@ -160,7 +160,7 @@ jobs:
         echo "$JAVA_HOME/bin" >> $GITHUB_PATH
     
     - name: Cache buildozer global
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: ~/.buildozer
         key: ${{ runner.os }}-buildozer-global-${{ hashFiles('buildozer.spec') }}
@@ -168,7 +168,7 @@ jobs:
           ${{ runner.os }}-buildozer-global-
     
     - name: Cache buildozer local
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: .buildozer
         key: ${{ runner.os }}-buildozer-local-${{ hashFiles('buildozer.spec', '**/*.py') }}
