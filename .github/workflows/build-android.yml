@@ -228,7 +228,7 @@ jobs:
         fi
     
     - name: Upload APK
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: calculator-apk-${{ github.run_number }}
         path: |
@@ -239,7 +239,7 @@ jobs:
     
     - name: Upload build logs
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: build-logs-${{ github.run_number }}
         path: |
